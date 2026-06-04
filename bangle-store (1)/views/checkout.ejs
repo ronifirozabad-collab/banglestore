@@ -1,0 +1,450 @@
+<%- include('partials/header', { title: 'Checkout Order' }) %>
+
+<!-- Header Hero Details -->
+<section class="py-10 bg-slate-900 text-white relative border-b border-slate-800">
+    <div class="absolute inset-0 hero-pattern pointer-events-none opacity-5"></div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10 page-transition">
+        <span class="text-amber-500 font-mono text-[10px] tracking-[0.3em] uppercase font-bold block mb-2">Secure Store Order</span>
+        <h1 class="font-serif text-2xl sm:text-3xl font-light tracking-tight uppercase">Confirm Your <span class="font-bold text-amber-500 italic">Bangles Selection</span></h1>
+        <p class="text-slate-300 font-sans font-light text-xs tracking-wide mt-2 max-w-md mx-auto">
+            Review your traditional Firozabad glass or metal designs below and enter your dispatch coordinates to raise your unique Order Key.
+        </p>
+    </div>
+</section>
+
+<!-- Main Checkout Body -->
+<section class="py-12 bg-[#F9F7F5] min-h-[60vh]">
+    <div class="max-w-4xl mx-auto px-4 lg:px-8 page-transition">
+        
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            
+            <!-- Left Side: Order Form -->
+            <div class="md:col-span-7 bg-white rounded-none border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex items-center gap-2 mb-6 pb-4 border-b border-slate-100">
+                    <i data-lucide="map-pin-check" class="w-5 h-5 text-amber-700"></i>
+                    <h2 class="font-serif text-lg font-bold text-slate-800 uppercase tracking-tight">Delivery Address / डिलीवरी पता</h2>
+                </div>
+
+                <form action="/checkout" method="POST" class="space-y-5">
+                    <!-- Hidden Product specifics mapped -->
+                    <input type="hidden" name="productId" id="hiddenProductId" value="<%= product.id %>">
+                    <input type="hidden" name="productName" id="hiddenProductName" value="<%= product.name %>">
+                    <input type="hidden" name="productPrice" id="hiddenProductPrice" value="<%= product.price %>">
+                    <input type="hidden" name="couponCode" id="hiddenCouponCode" value="">
+
+                    <!-- Customer Name -->
+                    <div>
+                        <label for="customerName" class="block text-xs font-semibold uppercase text-slate-500 tracking-wider mb-2">Your Full Name / आपका नाम <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="user" class="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400"></i>
+                            <input type="text" name="customerName" id="customerName" required placeholder="e.g. Mohd Shahrukh" 
+                                   class="w-full bg-slate-50 focus:bg-white text-sm py-3.5 pl-10 pr-4 rounded-none border border-slate-200 focus:border-amber-700 focus:outline-none transition-all placeholder:text-slate-400">
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-sans mt-1">Please enter your complete billing name.</p>
+                    </div>
+
+                    <!-- Customer Phone -->
+                    <div>
+                        <label for="customerPhone" class="block text-xs font-semibold uppercase text-slate-500 tracking-wider mb-2">WhatsApp or Phone Number / व्हाट्सएप नंबर <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-3.5 text-xs font-mono font-bold text-slate-400">+91</span>
+                            <input type="tel" name="customerPhone" id="customerPhone" required placeholder="9837682693" 
+                                   class="w-full bg-slate-50 focus:bg-white text-sm py-3.5 pl-12 pr-4 rounded-none border border-slate-200 focus:border-amber-700 focus:outline-none transition-all placeholder:text-slate-400 font-mono">
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-sans mt-1">Enter your 10-digit mobile number for immediate order confirmation.</p>
+                    </div>
+
+                    <!-- Customer Address -->
+                    <div>
+                        <label for="customerAddress" class="block text-xs font-semibold uppercase text-slate-500 tracking-wider mb-2">Shipping Address / पूरा घर का पता <span class="text-red-500">*</span></label>
+                        <div class="relative">
+                            <i data-lucide="map-pin" class="absolute left-3.5 top-3.5 w-4 h-4 text-slate-400"></i>
+                            <textarea name="customerAddress" id="customerAddress" required rows="4" 
+                                      placeholder="House No, Building, Street, Landmark, Village/City, district, State and PIN Code..." 
+                                      class="w-full bg-slate-50 focus:bg-white text-sm py-3.5 pl-10 pr-4 rounded-none border border-slate-200 focus:border-amber-700 focus:outline-none transition-all placeholder:text-slate-400 leading-relaxed"></textarea>
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-sans mt-1">Provide correct street names, state name and PIN code to ensure dispatch.</p>
+                    </div>
+
+                    <!-- Guarantee Disclaimer Block -->
+                    <div class="bg-amber-50/50 rounded-none p-4 border border-amber-200/50 flex gap-3 text-slate-700 text-xs leading-relaxed mt-4 font-sans">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="font-semibold text-slate-900">COD Available / कैश ऑन डिलीवरी (COD) उपलब्ध है</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">Payments can be coordinated securely over WhatsApp or Cash during courier parcel handovers. We ship direct from Mohan Gali / Bohran Gali, Firozabad.</p>
+                        </div>
+                    </div>
+
+                    <!-- Checkout Confirm Button -->
+                    <div class="pt-2">
+                        <button type="submit" 
+                                class="w-full bg-amber-700 hover:bg-slate-900 text-white font-bold py-4 px-4 shadow-md transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-xs font-sans cursor-pointer">
+                            <i data-lucide="check-square" class="w-4 h-4"></i>
+                            Confirm Order / ऑर्डर पक्का करें
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Order Summary Card -->
+            <div class="md:col-span-5 space-y-6">
+                
+                <!-- Product Detail Box -->
+                <div class="bg-white rounded-none border border-slate-200 p-6 shadow-sm">
+                    <h2 class="text-[10px] font-mono uppercase tracking-[0.2em] font-bold text-slate-400 mb-4 block">Product Summary / आभूषण सारांश</h2>
+                    
+                    <div class="flex items-start gap-4 pb-4 border-b border-slate-100">
+                        <div class="w-20 h-20 bg-slate-100 rounded-none overflow-hidden flex-shrink-0 border border-slate-200">
+                            <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full h-full object-cover">
+                        </div>
+                        <div class="flex-grow">
+                            <span class="text-[9px] font-mono uppercase tracking-widest text-amber-700 font-bold block"><%= product.category %></span>
+                            <h3 class="font-serif text-sm font-bold text-slate-900 leading-tight mt-0.5"><%= product.name %></h3>
+                            <p class="text-[11px] text-slate-500 font-sans font-light line-clamp-2 mt-1 leading-normal"><%= product.description %></p>
+                        </div>
+                    </div>
+
+                    <!-- Price calculation items -->
+                    <div class="pt-4 space-y-2 text-xs font-sans">
+                        <div class="flex justify-between text-slate-600">
+                            <span>Item Cost (प्रति पीस):</span>
+                            <span class="font-mono text-slate-900 font-medium">₹<%= parseFloat(product.price).toFixed(2) %></span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>Shipping / डाक खर्च:</span>
+                            <span class="font-mono text-emerald-700 font-bold uppercase tracking-wide">Free (मुफ़्त)</span>
+                        </div>
+                        <div class="flex justify-between text-slate-600">
+                            <span>GST / कर:</span>
+                            <span class="font-mono text-slate-500">Invoiced</span>
+                        </div>
+                        <div id="discountBlock" class="flex justify-between text-rose-600 font-bold hidden">
+                            <span>Discount / छूट (<span id="appliedCouponLabel"></span>):</span>
+                            <span class="font-mono">-₹<span id="discountValueLabel">0.00</span></span>
+                        </div>
+                        <div class="border-t border-slate-100 pt-3 flex justify-between font-bold text-sm">
+                            <span class="uppercase tracking-wide text-slate-800 font-semibold">Grand Total / कुल मूल्य:</span>
+                            <span id="grandTotalLabel" class="font-mono text-amber-800 text-base font-extrabold pb-0.5 border-b border-dashed border-amber-800 leading-none">₹<%= parseFloat(product.price).toFixed(2) %></span>
+                        </div>
+                    </div>
+
+                    <!-- Coupon Code Implementation Input Panel -->
+                    <div class="mt-5 pt-4 border-t border-slate-150">
+                        <label for="couponInput" class="block text-[10px] font-mono tracking-widest uppercase font-semibold text-slate-500 mb-1.5 flex items-center gap-1">
+                            <i data-lucide="ticket-percent" class="w-3.5 h-3.5 text-amber-600"></i> Coupon Code / कूपन कोड
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="couponInput" placeholder="Try WELCOME10 or shah100" class="flex-grow bg-slate-50 text-xs font-mono uppercase py-2.5 px-3 rounded-none border border-slate-200 focus:border-amber-700 focus:outline-none transition-all placeholder:text-slate-400">
+                            <button type="button" id="applyCouponBtn" class="bg-slate-900 hover:bg-amber-700 text-white font-mono text-[10px] px-4 py-2.5 uppercase tracking-wider font-bold cursor-pointer transition-all">Apply</button>
+                        </div>
+                        <p id="couponFeedback" class="text-[11px] font-sans font-semibold mt-1.5 hidden"></p>
+                    </div>
+                </div>
+
+                <!-- Live Assistance Call/WhatsApp Card -->
+                <div class="bg-slate-900 text-white p-6 rounded-none border border-slate-800 text-center relative overflow-hidden">
+                    <div class="absolute inset-0 hero-pattern pointer-events-none opacity-5"></div>
+                    <div class="relative z-10 space-y-3.5">
+                        <div class="w-10 h-10 rounded-full bg-slate-800 text-emerald-400 flex items-center justify-center mx-auto border border-emerald-500/20">
+                            <i data-lucide="message-square" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-sm font-semibold text-amber-400">Need Quick Help?</h3>
+                            <p class="text-[11px] text-slate-300 font-light leading-relaxed mt-1">If you prefer ordering directly on WhatsApp instead, click below for interactive chat assistance.</p>
+                        </div>
+                        <a href="https://wa.me/919837682693?text=Hello,%20I%20want%20to%20order%20<%= encodeURIComponent(product.name) %>%20-%20Price:%20₹<%= product.price %>" 
+                           target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center justify-center gap-1.5 w-full bg-emerald-600/95 hover:bg-emerald-700 text-white font-sans text-xs uppercase tracking-widest font-bold py-3 px-4 rounded-none transition-all cursor-pointer">
+                            Order via WhatsApp / व्हाट्सएप पर आर्डर करें
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+            
+        </div>
+        
+    </div>
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const nameInput = document.getElementById("customerName");
+    const phoneInput = document.getElementById("customerPhone");
+    const addressInput = document.getElementById("customerAddress");
+    const submitBtn = document.querySelector("form button[type='submit']");
+    const form = document.querySelector("form");
+
+    // Helper to dynamically build or select a field status help element
+    function getOrCreateErrorElement(input, id) {
+        let el = document.getElementById(id);
+        if (!el) {
+            el = document.createElement("p");
+            el.id = id;
+            el.className = "text-[11px] mt-1.5 font-sans hidden transition-all duration-200 flex items-center gap-1.5 font-semibold";
+            input.parentNode.parentNode.appendChild(el);
+        }
+        return el;
+    }
+
+    const nameMsg = getOrCreateErrorElement(nameInput, "name-validation-msg");
+    const phoneMsg = getOrCreateErrorElement(phoneInput, "phone-validation-msg");
+    const addressMsg = getOrCreateErrorElement(addressInput, "address-validation-msg");
+
+    // Create a live character counter for Address
+    const charCounter = document.createElement("div");
+    charCounter.className = "text-[10px] font-mono text-slate-400 text-right mt-1 w-full";
+    charCounter.id = "address-char-counter";
+    charCounter.innerText = "0 / 300 characters";
+    addressInput.parentNode.parentNode.appendChild(charCounter);
+
+    function updateCharacterCounter() {
+        const len = addressInput.value.length;
+        charCounter.innerText = len + " / 300 characters";
+        if (len < 15) {
+            charCounter.className = "text-[10px] font-mono text-amber-600 text-right mt-1 w-full";
+        } else if (len > 300) {
+            charCounter.className = "text-[10px] font-mono text-rose-650 font-bold text-right mt-1 w-full";
+        } else {
+            charCounter.className = "text-[10px] font-mono text-emerald-600 font-bold text-right mt-1 w-full";
+        }
+    }
+
+    function setValidStyle(input, msgEl, text) {
+        input.classList.remove("border-slate-200", "focus:border-amber-700", "border-rose-500", "focus:border-rose-500");
+        input.classList.add("border-emerald-600", "focus:border-emerald-600", "bg-emerald-50/10");
+        
+        msgEl.className = "text-[11px] mt-1.5 font-sans font-semibold text-emerald-700 flex items-center gap-1";
+        msgEl.innerHTML = '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-emerald-800 text-[10px] select-none font-bold">✓</span> ' + text;
+        msgEl.classList.remove("hidden");
+    }
+
+    function setInvalidStyle(input, msgEl, text) {
+        input.classList.remove("border-slate-200", "focus:border-amber-700", "border-emerald-600", "focus:border-emerald-600", "bg-emerald-50/10");
+        input.classList.add("border-rose-500", "focus:border-rose-500", "bg-rose-50/10");
+        
+        msgEl.className = "text-[11px] mt-1.5 font-sans font-semibold text-rose-600 flex items-center gap-1";
+        msgEl.innerHTML = '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-100 text-rose-800 text-[10px] select-none font-bold">!</span> ' + text;
+        msgEl.classList.remove("hidden");
+    }
+
+    function setNeutralStyle(input, msgEl) {
+        input.classList.remove("border-rose-500", "focus:border-rose-500", "border-emerald-600", "focus:border-emerald-600", "bg-emerald-50/10", "bg-rose-50/10");
+        input.classList.add("border-slate-200", "focus:border-amber-700");
+        msgEl.classList.add("hidden");
+    }
+
+    function validateName() {
+        const val = nameInput.value.trim();
+        if (val === "") {
+            setNeutralStyle(nameInput, nameMsg);
+            return false;
+        }
+        if (val.length < 3) {
+            setInvalidStyle(nameInput, nameMsg, "Name must be at least 3 letters / नाम कम से कम 3 अक्षरों का होना चाहिए");
+            return false;
+        }
+        // Match only letters, spaces and select regional symbols
+        const nameRegex = /^[a-zA-Z\s\.\u0900-\u097F]+$/;
+        if (!nameRegex.test(val)) {
+            setInvalidStyle(nameInput, nameMsg, "Contains invalid characters / नाम में केवल अक्षरों का उपयोग हो सकता है");
+            return false;
+        }
+        setValidStyle(nameInput, nameMsg, "Name looks good / नाम सही है");
+        return true;
+    }
+
+    function validatePhone() {
+        let val = phoneInput.value.trim();
+        // Remove spaces, hyphens and prefixes early if typed
+        const cleaned = val.replace(/[\s\-\(\)\+]/g, "");
+        if (cleaned !== val) {
+            phoneInput.value = cleaned;
+            val = cleaned;
+        }
+
+        if (val === "") {
+            setNeutralStyle(phoneInput, phoneMsg);
+            return false;
+        }
+
+        // Validate strictly numeric
+        const digitsOnlyRegex = /^[0-9]+$/;
+        if (!digitsOnlyRegex.test(val)) {
+            setInvalidStyle(phoneInput, phoneMsg, "Numbers only / फोन नंबर में केवल अंक होने चाहिए");
+            return false;
+        }
+
+        if (val.length !== 10) {
+            setInvalidStyle(phoneInput, phoneMsg, "Must be exactly 10 digits / मोबाइल नंबर ठीक 10 अंकों का होना चाहिए (" + val.length + " typed)");
+            return false;
+        }
+
+        // Standard Indian Mobile number check (starts with 6,7,8,9)
+        const indianMobileRegex = /^[6-9][0-9]{9}$/;
+        if (!indianMobileRegex.test(val)) {
+            setInvalidStyle(phoneInput, phoneMsg, "Invalid mobile pattern. Must start with 6-9 / नंबर 6, 7, 8 या 9 से शुरू होना चाहिए");
+            return false;
+        }
+
+        setValidStyle(phoneInput, phoneMsg, "Correct WhatsApp/Phone number / फोन नंबर बिल्कुल सही है");
+        return true;
+    }
+
+    function validateAddress() {
+        const val = addressInput.value.trim();
+        updateCharacterCounter();
+
+        if (val === "") {
+            setNeutralStyle(addressInput, addressMsg);
+            return false;
+        }
+
+        if (val.length < 15) {
+            setInvalidStyle(addressInput, addressMsg, "Please write complete address with PIN code / पूरा पता लिखें (न्यूनतम 15 अक्षर)");
+            return false;
+        }
+
+        if (val.length > 300) {
+            setInvalidStyle(addressInput, addressMsg, "Address too long (max 300 characters) / पता बहुत लंबा है (अधिकतम 300 अक्षर)");
+            return false;
+        }
+
+        setValidStyle(addressInput, addressMsg, "Delivery address confirmed / पता बिल्कुल सही है");
+        return true;
+    }
+
+    // Coupon Code management
+    const couponInput = document.getElementById("couponInput");
+    const applyCouponBtn = document.getElementById("applyCouponBtn");
+    const couponFeedback = document.getElementById("couponFeedback");
+    const discountBlock = document.getElementById("discountBlock");
+    const appliedCouponLabel = document.getElementById("appliedCouponLabel");
+    const discountValueLabel = document.getElementById("discountValueLabel");
+    const grandTotalLabel = document.getElementById("grandTotalLabel");
+    const hiddenProductPriceInput = document.getElementById("hiddenProductPrice");
+    const hiddenCouponCodeInput = document.getElementById("hiddenCouponCode");
+
+    const originalPrice = parseFloat("<%= product.price %>");
+
+    applyCouponBtn.addEventListener("click", function() {
+        const code = couponInput.value.trim().toUpperCase();
+        if (code === "") {
+            couponFeedback.className = "text-[11px] font-sans font-semibold mt-1.5 text-rose-600 flex items-center gap-1";
+            couponFeedback.innerHTML = '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-100 text-rose-800 text-[10px] select-none font-bold">!</span> Please enter a coupon code / कूपन कोड दर्ज करें';
+            couponFeedback.classList.remove("hidden");
+            return;
+        }
+
+        let discountPercent = 0;
+        let isFree = false;
+        let couponSuccessMessage = "";
+
+        if (code === "WELCOME10") {
+            discountPercent = 10;
+            couponSuccessMessage = "Welcome Discount WELCOME10 Applied (10% off)! / स्वागत छूट (10% कम हुआ)";
+        } else if (code === "SHAH100") {
+            discountPercent = 100;
+            isFree = true;
+            couponSuccessMessage = "Pure Royalty shah100 Applied (100% Free Order)! / शाही कूपन लागू (100% मुफ़्त)";
+        } else {
+            couponFeedback.className = "text-[11px] font-sans font-semibold mt-1.5 text-rose-600 flex items-center gap-1";
+            couponFeedback.innerHTML = '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-rose-100 text-rose-800 text-[10px] select-none font-bold">!</span> Invalid coupon code / कूपन कोड अमान्य है';
+            couponFeedback.classList.remove("hidden");
+            
+            // Revert changes if any previous code was applied
+            discountBlock.classList.add("hidden");
+            grandTotalLabel.innerText = "₹" + originalPrice.toFixed(2);
+            hiddenProductPriceInput.value = originalPrice;
+            hiddenCouponCodeInput.value = "";
+            return;
+        }
+
+        const discountValue = originalPrice * (discountPercent / 100);
+        const finalPrice = Math.max(0, originalPrice - discountValue);
+
+        // Update visuals
+        appliedCouponLabel.innerText = code;
+        discountValueLabel.innerText = discountValue.toFixed(2);
+        discountBlock.classList.remove("hidden");
+        grandTotalLabel.innerText = isFree ? "₹0.00 (Free)" : "₹" + finalPrice.toFixed(2);
+
+        // Update hidden form inputs
+        hiddenProductPriceInput.value = finalPrice;
+        hiddenCouponCodeInput.value = code;
+
+        // Display success feedback
+        couponFeedback.className = "text-[11px] font-sans font-semibold mt-1.5 text-emerald-700 flex items-center gap-1";
+        couponFeedback.innerHTML = '<span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-emerald-100 text-emerald-800 text-[10px] select-none font-bold">✓</span> ' + couponSuccessMessage;
+        couponFeedback.classList.remove("hidden");
+    });
+
+    // Dynamic state updater to give the user reactive visual feedback
+    function updateFormStatus() {
+        const isNameOk = validateName();
+        const isPhoneOk = validatePhone();
+        const isAddressOk = validateAddress();
+
+        if (isNameOk && isPhoneOk && isAddressOk) {
+            submitBtn.classList.remove("opacity-60", "cursor-not-allowed", "bg-slate-500");
+            submitBtn.classList.add("bg-amber-700", "hover:bg-slate-900");
+            return true;
+        } else {
+            submitBtn.classList.remove("bg-amber-700", "hover:bg-slate-900");
+            submitBtn.classList.add("opacity-60", "bg-slate-500");
+            return false;
+        }
+    }
+
+    // Bind real-time input event validations
+    nameInput.addEventListener("input", function() {
+        validateName();
+        updateFormStatus();
+    });
+    nameInput.addEventListener("blur", function() {
+        validateName();
+        updateFormStatus();
+    });
+
+    phoneInput.addEventListener("input", function() {
+        validatePhone();
+        updateFormStatus();
+    });
+    phoneInput.addEventListener("blur", function() {
+        validatePhone();
+        updateFormStatus();
+    });
+
+    addressInput.addEventListener("input", function() {
+        validateAddress();
+        updateFormStatus();
+    });
+    addressInput.addEventListener("blur", function() {
+        validateAddress();
+        updateFormStatus();
+    });
+
+    // Handle form submit checking
+    form.addEventListener("submit", function(e) {
+        const valid = updateFormStatus();
+        if (!valid) {
+            e.preventDefault();
+            // Trigger focus effects on first error
+            validateName();
+            validatePhone();
+            validateAddress();
+
+            const firstFieldError = document.querySelector(".border-rose-500");
+            if (firstFieldError) {
+                firstFieldError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                firstFieldError.focus();
+            }
+        }
+    });
+
+    // Run initial tracking
+    updateCharacterCounter();
+});
+</script>
+
+<%- include('partials/footer') %>

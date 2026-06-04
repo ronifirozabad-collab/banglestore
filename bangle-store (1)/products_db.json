@@ -1,0 +1,83 @@
+[
+  {
+    "id": 1,
+    "name": "Traditional Red Glass Bangle Set (लाल कांच की सदाबहार चूड़ियां)",
+    "description": "Mesmerizing hand-molded red glass threads from Firozabad's local furnaces, detailed with beautiful gold dust highlights.",
+    "price": 299,
+    "category": "Glass Bangles",
+    "image": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:24:08.108Z"
+  },
+  {
+    "id": 2,
+    "name": "Royal Golden Bridal Chooda Specialty (राजसी दुल्हन चूड़ा सेट)",
+    "description": "Heritage bridal pair designed with heavy-duty metal rings, gold-plated filigree accents, and a lush velvet cushion. Perfect for weddings.",
+    "price": 1349,
+    "category": "Bridal Special",
+    "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:24:08.109Z"
+  },
+  {
+    "id": 3,
+    "name": "Gilded Floral Brass Kada Pair (सोने के पानी वाले नक्काशीदार कड़े)",
+    "description": "Premium gold-plated brass base displaying gorgeous hand-carved floral patterns. Sturdy hinge lock locks safely on wrists.",
+    "price": 899,
+    "category": "Designer Metal",
+    "image": "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:24:08.109Z"
+  },
+  {
+    "id": 4,
+    "name": "Vibrant Rainbow Glass Bracelet Deck (इन्द्रधनुषी काँच की चूड़ियों का सेट)",
+    "description": "An assorted festival set consisting of 48 individual glass bangles in glowing rainbow colors, capturing Firozabad's traditional bazaars.",
+    "price": 399,
+    "category": "Glass Bangles",
+    "image": "https://images.unsplash.com/photo-1629224316170-86c2656d2880?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:24:08.109Z"
+  },
+  {
+    "id": 5,
+    "name": "Delicate Pastel Glass Kids Set (बच्चों का सुरक्षित रंगीन कड़ा सेट)",
+    "description": "Miniature sizing specifically crafted with dual-tempered extra durable glass. Rounded edges guarantee child comfort.",
+    "price": 199,
+    "category": "Kids Collection",
+    "image": "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:24:08.109Z"
+  },
+  {
+    "id": 6,
+    "name": "cara sposa",
+    "description": "Premium imported bridal design bangle set.",
+    "price": 470.98,
+    "category": "Glass Bangles",
+    "image": "/uploads/bangle_1780324888981-193735291.png",
+    "created_at": "2026-06-01T14:41:28.986Z"
+  },
+  {
+    "id": 7,
+    "name": "Premium Royal Jade Crystal Kada (शाही पन्ना जड़ित डिज़ाइनर कड़ा)",
+    "description": "Elegant premium-finish kada studded with emerald green jade crystal replicas and small zircon diamonds on a copper alloy core.",
+    "price": 949,
+    "category": "Designer Metal",
+    "image": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:42:00.000Z"
+  },
+  {
+    "id": 8,
+    "name": "Handmade Pearl Silk Thread Set (रेशम धागा और सुन्दर मोती चूड़ियां)",
+    "description": "Intricately hand-woven set made from fine premium silk threads on hard plastic cores, decorated with beautiful micro-bead strings.",
+    "price": 449,
+    "category": "Glass Bangles",
+    "image": "https://images.unsplash.com/photo-1543294001-f7cbfe92237e?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:43:00.000Z"
+  },
+  {
+    "id": 9,
+    "name": "Royal Polki-Kundan Bridal Kada Set (शाही पोल्की दुल्हन चूड़ी)",
+    "description": "Grand Rajasthani-heritage bridal specialty adorned with high-luster kundan work, velvet-covered boundaries and brass safety locks.",
+    "price": 1799,
+    "category": "Bridal Special",
+    "image": "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=600&q=80",
+    "created_at": "2026-06-01T14:44:00.000Z"
+  }
+]

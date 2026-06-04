@@ -1,0 +1,6 @@
+{
+  "name": "Bangle Store",
+  "description": "A premium e-commerce store for fine bangles featuring direct order checkout, real-time order tracking, WhatsApp ordering integration, and a comprehensive admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,81 @@
+<%- include('../partials/header', { title: 'Admin Secure Gateway' }) %>
+
+<script>
+    if (localStorage.getItem("admin_token") === "authenticated_283203") {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (!urlParams.has('error')) {
+            window.location.replace("/admin?token=authenticated_283203");
+        }
+    }
+</script>
+
+<section class="py-24 bg-[#F9F7F5] min-h-[75vh] flex items-center justify-center relative">
+    <div class="absolute inset-0 hero-pattern pointer-events-none"></div>
+    <div class="max-w-md w-full mx-auto px-6 relative z-10 page-transition">
+        
+        <!-- Login Card -->
+        <div class="bg-white rounded-none border border-slate-200 shadow-sm">
+            <!-- Luxury branding banner top of card -->
+            <div class="bg-slate-900 px-8 py-6 text-center border-b border-slate-800">
+                <span class="text-[9px] tracking-[0.3em] font-mono text-amber-500 font-bold block mb-1 uppercase">Bohran Bangle Store</span>
+                <h2 class="font-serif text-xl font-bold text-white uppercase tracking-wider">Secure Admin Gateway</h2>
+            </div>
+
+            <form action="/admin/login" method="POST" class="p-8 space-y-6">
+                <!-- If error message is present in query parameters -->
+                <% if (typeof error !== 'undefined' && error) { %>
+                    <div class="bg-amber-50 rounded-none border border-amber-200 p-4 text-xs text-amber-800 flex items-start gap-2.5">
+                        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-800 flex-shrink-0 mt-0.5"></i>
+                        <p><strong>Access Denied:</strong> Invalid administrative credentials. Check username or PIN and retry.</p>
+                    </div>
+                <% } %>
+
+                <!-- Username block -->
+                <div>
+                    <label for="username" class="block text-[10px] font-sans font-bold uppercase text-slate-400 tracking-wider mb-2">Admin Username</label>
+                    <div class="relative">
+                        <i data-lucide="fingerprint" class="absolute left-3 top-3.5 w-4 h-4 text-slate-400"></i>
+                        <input 
+                            type="text" 
+                            name="username" 
+                            id="username" 
+                            required 
+                            placeholder="e.g. 283203" 
+                            class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-xs py-3 pl-9 pr-4 rounded-none border border-slate-200 focus:border-slate-900 focus:outline-none transition-all placeholder:text-slate-400 font-mono text-center tracking-widest"
+                        >
+                    </div>
+                </div>
+
+                <!-- Password PIN block -->
+                <div>
+                    <label for="password" class="block text-[10px] font-sans font-bold uppercase text-slate-400 tracking-wider mb-2">Security Password / Passcode</label>
+                    <div class="relative">
+                        <i data-lucide="key" class="absolute left-3 top-3.5 w-4 h-4 text-slate-400"></i>
+                        <input 
+                            type="password" 
+                            name="password" 
+                            id="password" 
+                            required 
+                            placeholder="••••••" 
+                            class="w-full bg-slate-50 hover:bg-slate-100/50 focus:bg-white text-xs py-3 pl-9 pr-4 rounded-none border border-slate-200 focus:border-slate-900 focus:outline-none transition-all placeholder:text-slate-400 font-mono text-center tracking-widest"
+                        >
+                    </div>
+                </div>
+
+                <div class="text-[11px] text-slate-500 leading-normal flex items-start gap-2 font-sans font-light">
+                    <i data-lucide="info" class="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5"></i>
+                    <p>Access is restricted strictly to designated managers <strong class="text-slate-800">Ashish Gupta and Harish Gupta</strong>. Session logging is active.</p>
+                </div>
+
+                <!-- Submission action -->
+                <button type="submit" class="w-full bg-slate-900 hover:bg-amber-800 text-white font-sans font-bold py-3.5 px-4 rounded-none transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-xs">
+                    <i data-lucide="lock-keyhole" class="w-4 h-4"></i>
+                    Authenticate Session
+                </button>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<%- include('../partials/footer') %>

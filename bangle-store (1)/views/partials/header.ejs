@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-neutral-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= typeof title !== 'undefined' ? title + ' | Bohran Bangle Store' : 'Bohran Bangle Store - Premium Firozabad Bangles' %></title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS Script CDN (Ideal for EJS projects) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        luxury: {
+                            50: '#F9F7F5',
+                            100: '#E2E8F0',
+                            200: '#CBD5E1',
+                            300: '#94A3B8',
+                            400: '#F59E0B',
+                            500: '#D97706',
+                            600: '#B45309',
+                            650: '#B45309',
+                            700: '#92400E',
+                            800: '#78350F',
+                            900: '#0F172A',
+                            950: '#020617',
+                        },
+                        emeraldCustom: {
+                            DEFAULT: '#064e3b',
+                            light: '#0f766e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        .page-transition {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero-pattern {
+            background-color: #F9F7F5;
+            background-image: radial-gradient(#B45309 0.5px, transparent 0.5px), radial-gradient(#B45309 0.5px, #F9F7F5 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-[#F9F7F5] text-slate-900 font-sans selection:bg-luxury-200 selection:text-slate-900">
+
+    <!-- Premium Announcement Bar -->
+    <div class="bg-slate-900 text-luxury-200 text-xs py-2.5 px-4 text-center tracking-widest font-mono uppercase flex justify-center items-center gap-2 border-b border-slate-800">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+        FREE SHIPPING ACROSS INDIA • BOHRAN GALI, FIROZABAD SPECIALTY
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+                <!-- Desktop Left-side Menu components -->
+                <div class="hidden md:flex gap-8 text-xs uppercase tracking-widest font-sans font-semibold">
+                    <a href="/" class="transition-colors <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'text-amber-700 font-bold' : 'text-slate-600 hover:text-amber-700' %>">Home</a>
+                    <a href="/shop" class="transition-colors <%= typeof activePage !== 'undefined' && activePage === 'shop' ? 'text-amber-700 font-bold' : 'text-slate-600 hover:text-amber-700' %>">Shop</a>
+                    <a href="/about" class="transition-colors <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'text-amber-700 font-bold' : 'text-slate-600 hover:text-amber-700' %>">About</a>
+                </div>
+
+                <!-- Center Branding Logo -->
+                <div class="text-center">
+                    <a href="/" class="flex flex-col items-center select-none">
+                        <span class="text-2xl font-light tracking-tighter uppercase text-slate-900">
+                            BOHRAN <span class="font-bold text-amber-800 italic">JEWELS</span>
+                        </span>
+                        <span class="text-[8px] tracking-[0.3em] font-mono text-slate-400 font-medium uppercase mt-0.5 leading-none">
+                            Firozabad Traditional Glass
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Desktop Right-side Menu components -->
+                <div class="hidden md:flex items-center gap-8 text-xs uppercase tracking-widest font-sans font-semibold">
+                    <a href="/track-order" class="transition-colors <%= typeof activePage !== 'undefined' && activePage === 'track' ? 'text-amber-700 font-bold' : 'text-slate-600 hover:text-amber-700' %>">Track Order</a>
+                    <a href="/admin" class="px-4 py-1.5 border border-slate-900 text-slate-900 hover:bg-slate-900 hover:text-white transition-all font-sans font-semibold">Admin Portal</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-neutral-500 hover:text-neutral-900 hover:bg-neutral-50 focus:outline-none transition-all" aria-expanded="false">
+                        <i id="menu-icon" data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Dropdown Drawer) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-luxury-100 shadow-md">
+            <div class="px-2 pt-2 pb-4 space-y-1 sm:px-3">
+                <a href="/" class="block px-3 py-2.5 rounded-md text-base font-medium transition-colors <%= typeof activePage !== 'undefined' && activePage === 'home' ? 'bg-luxury-50 text-luxury-700 font-semibold' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900' %>">Home</a>
+                <a href="/shop" class="block px-3 py-2.5 rounded-md text-base font-medium transition-colors <%= typeof activePage !== 'undefined' && activePage === 'shop' ? 'bg-luxury-50 text-luxury-700 font-semibold' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900' %>">Shop Bangles</a>
+                <a href="/about" class="block px-3 py-2.5 rounded-md text-base font-medium transition-colors <%= typeof activePage !== 'undefined' && activePage === 'about' ? 'bg-luxury-50 text-luxury-700 font-semibold' : 'text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900' %>">About Us</a>
+                <div class="border-t border-neutral-100 my-2 pt-2"></div>
+                <a href="/track-order" class="flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium text-luxury-700 bg-luxury-50/70 hover:bg-luxury-100">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-luxury-600"></i> Track Order
+                </a>
+                <a href="/admin" class="flex items-center gap-2 px-3 py-2.5 rounded-md text-base font-medium text-neutral-900 hover:bg-neutral-50">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-luxury-600"></i> Admin Access
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Wrapper -->
+    <main class="flex-grow page-transition">

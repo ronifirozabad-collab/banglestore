@@ -1,0 +1,98 @@
+<%- include('partials/header', { title: 'Order Raised Successfully' }) %>
+
+<section class="py-16 bg-slate-900 text-white relative border-b border-slate-800">
+    <div class="absolute inset-0 hero-pattern pointer-events-none opacity-5"></div>
+    <div class="max-w-2xl mx-auto px-6 text-center relative z-10 page-transition">
+        
+        <!-- Glowing success icon placeholder but structured as flat border -->
+        <div class="w-14 h-14 rounded-none bg-slate-800 text-emerald-400 flex items-center justify-center mx-auto mb-6 border border-emerald-500/45 shadow-inner">
+            <i data-lucide="check-circle" class="w-7 h-7"></i>
+        </div>
+
+        <span class="text-amber-500 font-mono text-[9px] tracking-[0.3em] uppercase font-bold block mb-2">Transaction Confirmed</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-light tracking-tight uppercase leading-none">Your Order Is <span class="font-bold text-amber-500 italic block sm:inline">Registered</span></h1>
+        <p class="text-slate-300 font-sans font-light text-xs sm:text-sm tracking-wide mt-4 uppercase leading-relaxed max-w-md mx-auto">
+            Your beautiful, custom-molded Firozabad bangle order has been securely saved. Let's get you ready for tracking.
+        </p>
+    </div>
+</section>
+
+<!-- Tracking details card -->
+<section class="py-16 bg-[#F9F7F5]">
+    <div class="max-w-xl mx-auto px-6 sm:px-8 page-transition">
+        
+        <div class="bg-white rounded-none border border-slate-200 overflow-hidden text-center p-8 shadow-sm">
+            <h2 class="text-[9px] font-mono uppercase tracking-[0.2em] font-bold text-slate-400 mb-2">Your Unique Order Tracking Key</h2>
+            
+            <!-- Order ID showcase box -->
+            <div class="bg-slate-50 rounded-none p-5 border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4 mb-6">
+                <span id="order-id-box" class="font-mono text-lg font-bold text-slate-900 tracking-wider block bg-white border border-slate-200 px-4 py-2 rounded-none select-all"><%= order.id %></span>
+                <button type="button" onclick="copyOrderId()" class="bg-slate-900 hover:bg-amber-800 text-white px-5 py-3 rounded-none text-xs font-bold uppercase tracking-widest font-sans flex items-center gap-1.5 transition-all select-none">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy ID
+                </button>
+            </div>
+
+            <!-- Copied Alert Banner -->
+            <div id="copy-toast" class="hidden bg-emerald-50 text-emerald-800 text-xs py-2 px-4 rounded-none border border-emerald-200 mb-6 flex items-center justify-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i> Order ID copied to clipboard!
+            </div>
+
+            <!-- Ordered Item Profile -->
+            <div class="text-left bg-slate-50/50 rounded-none p-5 border border-dashed border-slate-200 mb-8 space-y-3.5">
+                <h3 class="text-[9px] font-mono uppercase tracking-[0.2em] font-bold text-slate-400 mb-2">Purchase Overview</h3>
+                <div class="flex justify-between text-xs text-slate-600 font-sans">
+                    <span class="uppercase tracking-wider">Bangle SKU:</span>
+                    <strong class="text-slate-900 font-serif font-bold"><%= order.product_name %></strong>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600 font-sans">
+                    <span class="uppercase tracking-wider">Customer Name:</span>
+                    <strong class="text-slate-900 font-semibold"><%= order.customer_name %></strong>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600 font-sans">
+                    <span class="uppercase tracking-wider">Phone Index:</span>
+                    <strong class="text-slate-900 font-mono"><%= order.customer_phone %></strong>
+                </div>
+                <div class="flex justify-between text-xs text-slate-600 font-sans">
+                    <span class="uppercase tracking-wider">Total Cost:</span>
+                    <strong class="text-slate-950 font-mono font-bold">₹<%= parseFloat(order.product_price).toFixed(2) %></strong>
+                </div>
+            </div>
+
+            <!-- Actions grid buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a href="/track-order?orderId=<%= order.id %>" class="bg-slate-900 hover:bg-amber-800 text-white font-sans font-bold py-3.5 px-4 rounded-none transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-widest text-xs">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-amber-500"></i> Track On Site
+                </a>
+                
+                <a 
+                     href="https://wa.me/919837682693?text=Hello,%20I%20want%20to%20confirm%20my%20order%20for%20<%= encodeURIComponent(order.product_name) %>%20-%20Price:%20₹<%= order.product_price %>%20with%20Order%20ID:%20<%= order.id %>" 
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="border border-emerald-600 hover:border-emerald-700 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-sans font-bold py-3.5 px-4 rounded-none transition-all flex items-center justify-center gap-2 uppercase tracking-widest text-xs"
+                >
+                    <i data-lucide="message-square" class="w-4 h-4 text-emerald-600"></i> Confirm On WhatsApp
+                </a>
+            </div>
+
+            <p class="text-[11px] text-slate-400 mt-8 leading-relaxed px-4 text-center font-sans">
+                We're dispatching using express postage direct from Bohran Gali, Firozabad. Please safeguard this order ID key, or click the WhatsApp button to finalize immediate courier assignments.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<script>
+    function copyOrderId() {
+        const text = document.getElementById('order-id-box').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        });
+    }
+</script>
+
+<%- include('partials/footer') %>
